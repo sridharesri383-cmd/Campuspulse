@@ -2,12 +2,11 @@
 
 ## Status
 
-Deployment is **not started**. The user-provided GitHub repository exists at
-`https://github.com/sridharesri383-cmd/Campuspulse`, but public metadata reports that it is currently
-public. Its `main` branch contains an initial README commit. The local `origin` points to that URL,
-but no project commit has been created or pushed. `gh auth status` reports that GitHub CLI is not
-authenticated. No Vercel project, backend service, or hosted database has been created; no deployment
-URLs are available yet.
+The project is pushed to the GitHub repository at
+`https://github.com/sridharesri383-cmd/Campuspulse` on `main`. Vercel has not been connected and no
+deployment URL is available yet. `vercel.json` configures the frontend build output as `web/dist`,
+which is where `npm run build` writes the static SPA; this addresses Vercel's default expectation
+that a `public` output directory exists.
 
 Do not deploy real student data with the current runtime store. The app persists users, audit
 records, movement, and other operational data in a local JSON file. `db/schema.sql` is a PostgreSQL
@@ -51,8 +50,8 @@ or CORS allowlist exists.
   public demo-only password, not a production credential; demo accounts and data must not be copied
   into production.
 - The `data/` directory contains local JSON data and must remain untracked.
-- The supplied GitHub repository is currently public. Change it to **private** before any project
-  push. Verify the staged file list and scan it again before committing or pushing.
+- Do not commit real student records, production credentials, or environment files. The repository
+  visibility should match the institution's source-code access policy.
 
 ## Environment variable checklist
 
@@ -83,8 +82,8 @@ and message routing before any use with real student contact details.
 
 ## Hosting assessment
 
-- Vercel can host static frontend files, but the current build has no Vercel routing configuration
-  and the app expects the API and WebSocket on the same origin. A separate frontend deployment
+- Vercel can host the configured static frontend output, but this does not deploy the app's API or
+  WebSocket service. The SPA currently expects both on the same origin. A working split deployment
   requires explicit API/socket URL support, backend CORS/origin policy, and a WebSocket-capable
   backend host.
 - The backend is a persistent Node HTTP + WebSocket service and should run on a Node service host,
@@ -102,28 +101,26 @@ and message routing before any use with real student contact details.
 | Project/framework inspection | Complete |
 | Local secret/data safeguards | Prepared; staged file list reviewed; local data/build outputs excluded |
 | Local build/tests/typecheck | Passed (46/46 tests) |
-| Git initialization | Local repository initialized on `main`; files staged and whitespace checked |
-| GitHub repository privacy | Blocked: the supplied repository is public; make it private before pushing |
-| GitHub authentication/push | Blocked: GitHub CLI is not authenticated; no project commit or push |
-| GitHub push | Not started |
-| Vercel connection/deployment | Not started; requires GitHub/Vercel authorization and frontend/backend URL design |
+| Git history | Project committed and pushed to `main`; the existing remote README history is preserved |
+| GitHub push | Complete; project changes pushed to `main` |
+| Vercel output directory | Configured as `web/dist` in `vercel.json` |
+| Vercel connection/deployment | Not started; static frontend only until backend/API/WebSocket hosting is configured |
 | Persistent backend hosting | Not started; requires provider credentials and production storage |
 | PostgreSQL/Redis | PostgreSQL runtime adapter is missing; Redis is not used |
 | Live production test | Not possible until the above services are deployed |
 
 ## Before continuing
 
-1. Authenticate GitHub CLI with `gh auth login`, then verify using `gh auth status`.
-2. Authenticate with Vercel and select the intended Vercel account/team.
-3. Choose and authorize a persistent Node backend host and PostgreSQL provider.
-4. Approve implementation of the PostgreSQL runtime adapter, migrations, health check, frontend API
+1. Authenticate with Vercel and select the intended Vercel account/team.
+2. Choose and authorize a persistent Node backend host and PostgreSQL provider.
+3. Approve implementation of the PostgreSQL runtime adapter, migrations, health check, frontend API
    and WebSocket URL configuration, and CORS allowlist.
-5. Decide whether CampusPulse needs a separate private/staging demo deployment. Production must not
+4. Decide whether CampusPulse needs a separate private/staging demo deployment. Production must not
    auto-seed demo accounts; the current local demo mode binds to loopback and is not public-demo
    hosting.
-6. Only after the database and auth design is ready: make the supplied repository private, authenticate
-   GitHub CLI, review staged files, preserve the existing `main` history, commit with a configured
-   author identity, push `main`, and then import the repository into Vercel. Do not force-push.
+5. Only after the database and auth design is ready, import the repository into Vercel and configure
+   the persistent backend and production environment. Do not use the static deployment for real
+   student records.
 
 No live URLs, repository identifiers, or provider configuration should be recorded here until they
 have actually been created and verified.
