@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Build and deployment output
+.next/
+dist/
+build/
+web/dist/
+coverage/
+.vercel/
+
+# Runtime data, databases, logs, and local uploads
+data/
+uploads/
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.backup
+*.log
+logs/
+
+# Environment files and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+
+# Temporary and operating-system files
+*.tmp
+*.temp
+tmp/
+temp/
+.DS_Store
+Thumbs.db
